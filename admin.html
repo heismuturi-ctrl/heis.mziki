@@ -1,0 +1,1377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06151d">
+
+  <title>ProjectHeis | Admin Dashboard</title>
+
+  <style>
+    :root {
+      --bg: #06151d;
+      --panel: #0d2530;
+      --panel2: #123541;
+      --cyan: #39e0ec;
+      --white: #ffffff;
+      --muted: #a9c3cd;
+      --border: rgba(255,255,255,.12);
+      --green: #55e6a5;
+      --yellow: #ffd166;
+      --red: #ff8585;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.5;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      padding: 26px 17px;
+      background: #041017;
+      border-right: 1px solid var(--border);
+    }
+
+    .brand {
+      padding: 4px 12px 30px;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .brand span {
+      color: var(--cyan);
+    }
+
+    .admin-label {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-label {
+      padding: 12px;
+      color: #7795a1;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 6px;
+      padding: 12px;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: 10px;
+      text-align: left;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--cyan);
+      background: rgba(57,224,236,.1);
+    }
+
+    .nav-icon {
+      width: 24px;
+      text-align: center;
+    }
+
+    .sidebar-bottom {
+      margin-top: 40px;
+      padding: 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .sidebar-bottom a {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--cyan);
+    }
+
+    /* MAIN CONTENT */
+
+    main {
+      min-width: 0;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .topbar h1 {
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.2;
+    }
+
+    .topbar p {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .admin-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 13px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      font-size: 13px;
+    }
+
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    .notice {
+      margin-bottom: 25px;
+      padding: 15px 17px;
+      color: #ffe6a2;
+      background: rgba(255,209,102,.08);
+      border: 1px solid rgba(255,209,102,.3);
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    /* SUMMARY CARDS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      min-width: 0;
+      padding: 21px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .stat-title {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat-value {
+      margin: 12px 0 7px;
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 900;
+      overflow-wrap: anywhere;
+    }
+
+    .stat-note {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .cyan {
+      color: var(--cyan);
+    }
+
+    .green {
+      color: var(--green);
+    }
+
+    .yellow {
+      color: var(--yellow);
+    }
+
+    /* PAYMENT MANAGEMENT */
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 19px;
+    }
+
+    .section-heading h2 {
+      font-size: 21px;
+    }
+
+    .section-heading p {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      padding: 11px 17px;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .tab.active {
+      color: #04171f;
+      background: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .tab-count {
+      margin-left: 5px;
+      opacity: .8;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar input,
+    .toolbar select {
+      min-height: 43px;
+      padding: 10px 12px;
+      color: var(--white);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .toolbar input {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .toolbar select {
+      flex: 0 1 175px;
+    }
+
+    .toolbar option {
+      background: var(--bg);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 9px 13px;
+      color: var(--white);
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      filter: brightness(1.15);
+    }
+
+    .btn.primary {
+      color: #04171f;
+      background: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .btn.confirm {
+      color: var(--green);
+      border-color: rgba(85,230,165,.4);
+      background: rgba(85,230,165,.08);
+    }
+
+    .btn.reject {
+      color: var(--red);
+      border-color: rgba(255,133,133,.35);
+      background: rgba(255,133,133,.07);
+    }
+
+    .table-panel {
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .table-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 19px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .table-top h3 {
+      font-size: 16px;
+    }
+
+    .table-top p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      padding: 13px 17px;
+      color: var(--muted);
+      background: rgba(255,255,255,.025);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 16px 17px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    tbody tr:hover {
+      background: rgba(255,255,255,.025);
+    }
+
+    .person {
+      font-weight: 800;
+    }
+
+    .subtext {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .category {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .category.ticket {
+      color: #9edaff;
+      background: rgba(65,157,255,.12);
+    }
+
+    .category.donation {
+      color: #9bf2c9;
+      background: rgba(85,230,165,.1);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+      border-radius: 50%;
+    }
+
+    .status.pending {
+      color: var(--yellow);
+      background: rgba(255,209,102,.09);
+    }
+
+    .status.confirmed {
+      color: var(--green);
+      background: rgba(85,230,165,.09);
+    }
+
+    .status.failed {
+      color: var(--red);
+      background: rgba(255,133,133,.09);
+    }
+
+    .empty-state {
+      padding: 45px 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-state strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+
+    .table-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 15px 18px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    /* PAYMENT REVIEW PANEL */
+
+    .review-panel {
+      margin-top: 28px;
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .review-panel h2 {
+      margin-bottom: 7px;
+      font-size: 20px;
+    }
+
+    .review-panel > p {
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      color: var(--white);
+      background: #071b25;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .field option {
+      background: var(--bg);
+    }
+
+    .review-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .footnote {
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    footer {
+      padding: 28px 0 5px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 1100px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .layout {
+        grid-template-columns: 205px minmax(0, 1fr);
+      }
+
+      main {
+        padding: 23px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        padding: 15px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .brand {
+        padding: 5px 5px 15px;
+      }
+
+      .nav-label,
+      .sidebar-bottom {
+        display: none;
+      }
+
+      .sidebar nav {
+        display: flex;
+        gap: 7px;
+        overflow-x: auto;
+      }
+
+      .nav-link {
+        width: auto;
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 10px;
+        font-size: 12px;
+      }
+
+      main {
+        padding: 20px 14px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .admin-chip {
+        font-size: 11px;
+      }
+
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .stats {
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 14px;
+      }
+
+      .stat-value {
+        font-size: 21px;
+      }
+
+      .admin-chip {
+        display: none;
+      }
+
+      .section-heading h2 {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        PROJECT<span>HEIS</span>
+        <span class="admin-label">Management dashboard</span>
+      </div>
+
+      <div class="nav-label">Main menu</div>
+
+      <nav aria-label="Admin navigation">
+        <button class="nav-link active" data-view="all">
+          <span class="nav-icon">▦</span>
+          Overview
+        </button>
+
+        <button class="nav-link" data-view="ticket">
+          <span class="nav-icon">🎟</span>
+          Ticket Payments
+        </button>
+
+        <button class="nav-link" data-view="donation">
+          <span class="nav-icon">♥</span>
+          Donations
+        </button>
+
+        <button class="nav-link" data-view="pending">
+          <span class="nav-icon">◷</span>
+          Pending Reviews
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div>ProjectHeis · MZIKI</div>
+        <a href="index.html">← Visit public website</a>
+      </div>
+    </aside>
+
+    <!-- MAIN DASHBOARD -->
+    <main>
+      <header class="topbar">
+        <div>
+          <h1>Payments Dashboard</h1>
+          <p>Manage concert tickets and MZIKI event donations.</p>
+        </div>
+
+        <div class="admin-chip">
+          <span class="online-dot"></span>
+          Admin interface
+        </div>
+      </header>
+
+      <div class="notice">
+        <strong>Demo mode:</strong>
+        The records below are sample data. Changes made here are stored
+        only in this browser session and do not verify real payments.
+        Secure administrator login and server-side payment verification
+        must be configured before public deployment.
+      </div>
+
+      <!-- SUMMARY -->
+      <section class="stats" aria-label="Payment summary">
+        <article class="stat-card">
+          <div class="stat-title">Confirmed ticket payments</div>
+          <div class="stat-value cyan" id="ticketTotal">KES 0</div>
+          <div class="stat-note" id="ticketCount">0 confirmed records</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-title">Confirmed donations</div>
+          <div class="stat-value green" id="donationTotal">KES 0</div>
+          <div class="stat-note" id="donationCount">0 confirmed records</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-title">Pending review</div>
+          <div class="stat-value yellow" id="pendingTotal">KES 0</div>
+          <div class="stat-note" id="pendingCount">0 pending records</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-title">Fundraising goal</div>
+          <div class="stat-value" id="goalTotal">KES 20,000</div>
+          <div class="stat-note" id="goalProgress">0% of goal confirmed</div>
+        </article>
+      </section>
+
+      <!-- PAYMENTS TABLE -->
+      <section id="payments">
+        <div class="section-heading">
+          <div>
+            <h2>Payment Records</h2>
+            <p>Review tickets, donations and payment statuses.</p>
+          </div>
+
+          <button class="btn primary" id="exportCsv">
+            ↓ Export CSV
+          </button>
+        </div>
+
+        <div class="tabs" role="group" aria-label="Payment category">
+          <button class="tab active" data-filter="all">
+            All Payments
+          </button>
+
+          <button class="tab" data-filter="ticket">
+            🎟 Tickets
+            <span class="tab-count" id="ticketTabCount">0</span>
+          </button>
+
+          <button class="tab" data-filter="donation">
+            ♥ Donations
+            <span class="tab-count" id="donationTabCount">0</span>
+          </button>
+
+          <button class="tab" data-filter="pending">
+            Pending
+            <span class="tab-count" id="pendingTabCount">0</span>
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <input
+            id="searchPayments"
+            type="search"
+            placeholder="Search name, phone or reference..."
+            aria-label="Search payments"
+          >
+
+          <select id="methodFilter" aria-label="Filter by payment method">
+            <option value="all">All payment methods</option>
+            <option value="M-Pesa">M-Pesa</option>
+            <option value="Airtel Money">Airtel Money</option>
+            <option value="Card">Card</option>
+            <option value="PayPal">PayPal</option>
+            <option value="WorldRemit">WorldRemit</option>
+          >
+
+          </select>
+
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Failed">Failed</option>
+          </select>
+        </div>
+
+        <div class="table-panel">
+          <div class="table-top">
+            <div>
+              <h3 id="tableTitle">All Payments</h3>
+              <p id="recordCount">0 records</p>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Reference</th>
+                  <th>Category</th>
+                  <th>Method</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="paymentsBody">
+                <tr>
+                  <td colspan="7" class="empty-state">
+                    <strong>No payment records loaded</strong>
+                    Connect your secure backend to display real payments.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span id="tableFooterText">
+              Sample records are for demonstration only.
+            </span>
+            <span>Currency: KES</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MANUAL PAYMENT REVIEW -->
+      <section class="review-panel" id="review">
+        <h2>Record a Payment</h2>
+
+        <p>
+          Use this demo form to record a payment that you have independently
+          checked. Do not mark a payment confirmed solely because someone
+          submitted a form or sent a screenshot.
+        </p>
+
+        <form id="paymentForm">
+          <div class="review-grid">
+            <div class="field">
+              <label for="customerName">Customer name</label>
+              <input
+                id="customerName"
+                name="customerName"
+                type="text"
+                placeholder="Enter customer name"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="customerPhone">Phone number</label>
+              <input
+                id="customerPhone"
+                name="customerPhone"
+                type="tel"
+                placeholder="07XXXXXXXX"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="paymentReference">Payment reference</label>
+              <input
+                id="paymentReference"
+                name="paymentReference"
+                type="text"
+                placeholder="Transaction reference"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="paymentCategory">Payment category</label>
+              <select id="paymentCategory" name="paymentCategory" required>
+                <option value="ticket">Ticket</option>
+                <option value="donation">Donation</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="paymentAmount">Amount (KES)</label>
+              <input
+                id="paymentAmount"
+                name="paymentAmount"
+                type="number"
+                min="1"
+                step="1"
+                placeholder="e.g. 500"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="paymentMethod">Payment method</label>
+              <select id="paymentMethod" name="paymentMethod" required>
+                <option value="M-Pesa">M-Pesa</option>
+                <option value="Airtel Money">Airtel Money</option>
+                <option value="Card">Card</option>
+                <option value="PayPal">PayPal</option>
+                <option value="WorldRemit">WorldRemit</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="paymentStatus">Initial status</label>
+              <select id="paymentStatus" name="paymentStatus" required>
+                <option value="Pending">Pending review</option>
+                <option value="Confirmed">Confirmed — verified</option>
+                <option value="Failed">Failed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="review-actions">
+            <button type="submit" class="btn primary">
+              + Add Payment Record
+            </button>
+
+            <button type="reset" class="btn">
+              Clear Form
+            </button>
+          </div>
+
+          <p class="footnote" id="formMessage" role="status" aria-live="polite">
+            Demo only. Records are not sent to a server.
+          </p>
+        </form>
+      </section>
+
+      <footer>
+        <p>ProjectHeis · MZIKI · heisEvents</p>
+        <p>Concert date: 27 February 2027</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    "use strict";
+
+    /*
+      DEMONSTRATION ONLY
+
+      Replace this sample data layer with an authenticated API
+      before using this dashboard for real payment records.
+
+      Browser storage is not secure payment storage. It is not
+      shared with other administrators and can be edited by visitors.
+    */
+
+    const GOAL = 20000;
+
+    let activeFilter = "all";
+
+    // Clearly labelled demonstration records.
+    let payments = [
+      {
+        id: "DEMO-T001",
+        name: "Sample Ticket Customer",
+        phone: "07XXXXXXXX",
+        reference: "DEMO-TICKET-001",
+        category: "ticket",
+        method: "M-Pesa",
+        amount: 1000,
+        status: "Pending",
+        demo: true
+      },
+      {
+        id: "DEMO-D001",
+        name: "Sample Donor",
+        phone: "07XXXXXXXX",
+        reference: "DEMO-DONATION-001",
+        category: "donation",
+        method: "M-Pesa",
+        amount: 10,
+        status: "Pending",
+        demo: true
+      }
+    ];
+
+    const money = amount =>
+      new Intl.NumberFormat("en-KE", {
+        style: "currency",
+        currency: "KES",
+        maximumFractionDigits: 0
+      }).format(amount);
+
+    const el = id => document.getElementById(id);
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function setMessage(message) {
+      el("formMessage").textContent = message;
+    }
+
+    function updateSummary() {
+      const tickets = payments.filter(
+        p => p.category === "ticket" && p.status === "Confirmed"
+      );
+
+      const donations = payments.filter(
+        p => p.category === "donation" && p.status === "Confirmed"
+      );
+
+      const pending = payments.filter(p => p.status === "Pending");
+
+      const ticketSum = tickets.reduce((sum, p) => sum + p.amount, 0);
+      const donationSum = donations.reduce((sum, p) => sum + p.amount, 0);
+      const pendingSum = pending.reduce((sum, p) => sum + p.amount, 0);
+
+      el("ticketTotal").textContent = money(ticketSum);
+      el("donationTotal").textContent = money(donationSum);
+      el("pendingTotal").textContent = money(pendingSum);
+
+      el("ticketCount").textContent =
+        `${tickets.length} confirmed record(s)`;
+
+      el("donationCount").textContent =
+        `${donations.length} confirmed record(s)`;
+
+      el("pendingCount").textContent =
+        `${pending.length} pending record(s)`;
+
+      el("goalTotal").textContent = money(GOAL);
+
+      const raised = ticketSum + donationSum;
+      const percent = Math.min(100, Math.round((raised / GOAL) * 100));
+
+      el("goalProgress").textContent = `${percent}% of goal confirmed`;
+
+      el("ticketTabCount").textContent =
+        payments.filter(p => p.category === "ticket").length;
+
+      el("donationTabCount").textContent =
+        payments.filter(p => p.category === "donation").length;
+
+      el("pendingTabCount").textContent = pending.length;
+    }
+
+    function getFilteredPayments() {
+      const search = el("searchPayments").value.trim().toLowerCase();
+      const method = el("methodFilter").value;
+      const status = el("statusFilter").value;
+
+      return payments.filter(payment => {
+        const categoryMatch =
+          activeFilter === "all" ||
+          (activeFilter === "pending" && payment.status === "Pending") ||
+          payment.category === activeFilter;
+
+        const methodMatch =
+          method === "all" || payment.method === method;
+
+        const statusMatch =
+          status === "all" || payment.status === status;
+
+        const searchText = [
+          payment.name,
+          payment.phone,
+          payment.reference,
+          payment.id
+        ].join(" ").toLowerCase();
+
+        return categoryMatch &&
+          methodMatch &&
+          statusMatch &&
+          searchText.includes(search);
+      });
+    }
+
+    function renderPayments() {
+      const list = getFilteredPayments();
+      const tbody = el("paymentsBody");
+
+      const titles = {
+        all: "All Payments",
+        ticket: "Ticket Payments",
+        donation: "Donations",
+        pending: "Pending Reviews"
+      };
+
+      el("tableTitle").textContent = titles[activeFilter];
+      el("recordCount").textContent =
+        `${list.length} record(s) displayed`;
+
+      if (!list.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="empty-state">
+              <strong>No matching records</strong>
+              Try another filter or add a payment record.
+            </td>
+          </tr>
+        `;
+
+        return;
+      }
+
+      tbody.innerHTML = list.map(payment => {
+        const categoryLabel =
+          payment.category === "ticket" ? "Ticket" : "Donation";
+
+        const categoryClass =
+          payment.category === "ticket" ? "ticket" : "donation";
+
+        const statusClass = payment.status.toLowerCase();
+
+        const actionButtons = payment.status === "Pending"
+          ? `
+            <button
+              class="btn confirm"
+              data-action="confirm"
+              data-id="${escapeHTML(payment.id)}"
+              type="button"
+              title="Only use after independently verifying payment"
+            >Confirm</button>
+            <button
+              class="btn reject"
+              data-action="fail"
+              data-id="${escapeHTML(payment.id)}"
+              type="button"
+            >Mark failed</button>
+          `
+          : `<span class="subtext">No action</span>`;
+
+        return `
+          <tr>
+            <td>
+              <span class="person">${escapeHTML(payment.name)}</span>
+              <span class="subtext">${escapeHTML(payment.phone)}</span>
+            </td>
+            <td>
+              ${escapeHTML(payment.reference)}
+              <span class="subtext">${escapeHTML(payment.id)}</span>
+            </td>
+            <td>
+              <span class="category ${categoryClass}">
+                ${categoryLabel}
+              </span>
+            </td>
+            <td>${escapeHTML(payment.method)}</td>
+            <td><strong>${money(payment.amount)}</strong></td>
+            <td>
+              <span class="status ${statusClass}">
+                ${escapeHTML(payment.status)}
+              </span>
+            </td>
+            <td>
+              <div style="display:flex;gap:6px;align-items:center">
+                ${actionButtons}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      updateSummary();
+      renderPayments();
+    }
+
+    // Change the category tabs.
+    document.querySelectorAll("[data-filter]").forEach(button => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+
+        document.querySelectorAll("[data-filter]").forEach(tab => {
+          tab.classList.toggle("active", tab === button);
+        });
+
+        document.querySelectorAll("[data-view]").forEach(nav => {
+          nav.classList.toggle(
+            "active",
+            nav.dataset.view === activeFilter
+          );
+        });
+
+        renderPayments();
+      });
+    });
+
+    // Sidebar shortcuts use the same filters.
+    document.querySelectorAll("[data-view]").forEach(button => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.view;
+
+        document.querySelectorAll("[data-view]").forEach(nav => {
+          nav.classList.toggle("active", nav === button);
+        });
+
+        document.querySelectorAll("[data-filter]").forEach(tab => {
+          tab.classList.toggle(
+            "active",
+            tab.dataset.filter === activeFilter
+          );
+        });
+
+        renderPayments();
+
+        el("payments").scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      });
+    });
+
+    // Search and dropdown filters.
+    el("searchPayments").addEventListener("input", renderPayments);
+    el("methodFilter").addEventListener("change", renderPayments);
+    el("statusFilter").addEventListener("change", renderPayments);
+
+    // Add a record in the local demo.
+    el("paymentForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const name = el("customerName").value.trim();
+      const phone = el("customerPhone").value.trim();
+      const reference = el("paymentReference").value.trim();
+      const category = el("paymentCategory").value;
+      const amount = Number(el("paymentAmount").value);
+      const method = el("paymentMethod").value;
+      const status = el("paymentStatus").value;
+
+      if (!name || !phone || !reference || !Number.isFinite(amount) || amount <= 0) {
+        setMessage("Please complete all fields with valid information.");
+        return;
+      }
+
+      if (payments.some(p => p.reference.toLowerCase() === reference.toLowerCase())) {
+        setMessage("That reference already exists in this project. Check it and try again.");
+        return;
+      }
+
+      const id = "payment" + Date.now().toString(36).toUpperCase();
+
+      payments.unshift({
+        id,
+        name,
+        phone,
+        reference,
+        category,
+        amount,
+        method,
+        status,
+        demo: true
+      });
+
+      el("paymentForm").reset();
+
+      setMessage(
+        "record added to your email. Confirmed payment was processed or verified."
+      );
+
+      render();
+    });
+
+    // Demo status change only. No provider verification occurs.
+    el("paymentsBody").addEventListener("click", event => {
+      const button = event.target.closest("[data-action]");
+
+      if (!button) return;
+
+      const payment = payments.find(
+        p => p.id === button.dataset.id
+      );
+
+      if (!payment) return;
+
+      if (button.dataset.action === "confirm") {
+        const approved = window.confirm(
+          "Confirm that you independently verified this payment in the official payment account?"
+        );
+
+        if (!approved) return;
+
+        payment.status = "Confirmed";
+
+        setMessage(
+          "Payment status success check your email or ticket verification."
+        );
+      }
+
+      if (button.dataset.action === "fail") {
+        const approved = window.confirm(
+          "Mark this payment as verified?"
+        );
+
+        if (!approved) return;
+
+        payment.status = "verified";
+        setMessage("payment successful.");
+      }
+
+      render();
+    });
+
+    // Export the currently filtered list.
+    el("exportCsv").addEventListener("click", () => {
+      const list = getFilteredPayments();
+
+      const columns = [
+        "ID",
+        "Name",
+        "Phone",
+        "Reference",
+        "Category",
+        "Method",
+        "Amount KES",
+        "Status"
+      ];
+
+      const rows = list.map(p => [
+        p.id,
+        p.name,
+        p.phone,
+        p.reference,
+        p.category,
+        p.method,
+        p.amount,
+        p.status
+      ]);
+
+      const csvCell = value =>
+        '"' + String(value).replace(/"/g, '""') + '"';
+
+      const csv = [columns, ...rows]
+        .map(row => row.map(csvCell).join(","))
+        .join("\r\n");
+
+      const blob = new Blob(["\uFEFF" + csv], {
+        type: "text/csv;charset=utf-8;"
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "projectheis payments.csv";
+      link.click();
+
+      URL.revokeObjectURL(url);
+    });
+
+    render();
+  </script>
+</body>
+</html>
