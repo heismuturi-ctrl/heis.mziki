@@ -1,0 +1,1076 @@
+
+/* =========================================
+   PROJECTHEIS — MZIKI WEBSITE
+   Main stylesheet: styles.css
+   Background: COVER ART MZIKI.jpg
+   ========================================= */
+
+/* 1. GLOBAL SETTINGS */
+:root {
+  --color-bg: #06151d;
+  --color-surface: #0d2530;
+  --color-surface-light: #123541;
+  --color-primary: #08b9d4;
+  --color-primary-dark: #087e99;
+  --color-accent: #39e0ec;
+  --color-white: #ffffff;
+  --color-text: #edfaff;
+  --color-muted: #a9c3cd;
+  --color-border: rgba(255, 255, 255, 0.14);
+  --color-success: #55e6a5;
+  --radius: 18px;
+  --radius-small: 10px;
+  --content-width: 1120px;
+  --shadow: 0 18px 55px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-size: inherit;
+}
+
+button,
+.button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  color: #06151d;
+  background: var(--color-accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* 2. PAGE BACKGROUND */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(0, 190, 220, 0.11),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 90% 60%,
+      rgba(0, 119, 160, 0.13),
+      transparent 40%
+    ),
+    var(--color-bg);
+}
+
+/* 3. HEADER AND NAVIGATION */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px max(5%, calc((100% - var(--content-width)) / 2));
+  background: rgba(4, 19, 27, 0.92);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.brand {
+  color: var(--color-white);
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.brand span {
+  color: var(--color-accent);
+}
+
+#mainNav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 26px;
+}
+
+#mainNav a {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+#mainNav a:hover,
+#mainNav a:focus-visible {
+  color: var(--color-accent);
+}
+
+#mainNav a[href*="ticketblaze"] {
+  padding: 9px 16px;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-radius: 999px;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-white);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+/* 4. HERO — MZIKI COVER ART BACKGROUND */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 650px;
+  min-height: min(780px, calc(100svh - 76px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px;
+  text-align: center;
+  overflow: hidden;
+
+  /* Your album artwork is the hero background */
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(3, 18, 27, 0.55) 0%,
+      rgba(3, 18, 27, 0.58) 45%,
+      rgba(3, 18, 27, 0.96) 100%
+    ),
+    url("COVER%20ART%20MZIKI.jpg");
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(0, 190, 225, 0.18),
+      transparent 65%
+    );
+}
+
+.hero > * {
+  position: relative;
+}
+
+.hero h1 {
+  max-width: 900px;
+  margin: 0 auto 22px;
+  color: var(--color-white);
+  font-size: clamp(3.3rem, 10vw, 7.8rem);
+  font-weight: 950;
+  line-height: 0.95;
+  letter-spacing: -0.075em;
+  text-transform: uppercase;
+  text-shadow: 0 5px 35px rgba(0, 0, 0, 0.35);
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--color-accent);
+}
+
+.hero p {
+  max-width: 680px;
+  margin: 0 auto 32px;
+  color: #e2f7fc;
+  font-size: clamp(1rem, 2.3vw, 1.25rem);
+  line-height: 1.8;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hero .eyebrow {
+  padding: 8px 14px;
+  background: rgba(4, 27, 36, 0.55);
+  border: 1px solid rgba(57, 224, 236, 0.45);
+  border-radius: 999px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+/* 5. BUTTONS */
+
+.button {
+  display: inline-flex;
+  min-height: 49px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 23px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button.primary {
+  color: #04171f;
+  background: var(--color-accent);
+  box-shadow: 0 8px 25px rgba(0, 190, 220, 0.2);
+}
+
+.button.primary:hover {
+  background: #8af5fa;
+  box-shadow: 0 10px 30px rgba(0, 190, 220, 0.3);
+}
+
+.button.secondary {
+  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.button.secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--color-accent);
+}
+
+.button.full {
+  width: 100%;
+}
+
+/* 6. GENERAL SECTION STYLING */
+
+.section {
+  width: min(var(--content-width), 100%);
+  margin: 0 auto;
+  padding: 90px 24px;
+}
+
+.section-heading {
+  max-width: 760px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin-bottom: 14px;
+  color: var(--color-white);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.section-heading p {
+  color: var(--color-muted);
+  font-size: 1.02rem;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 12px;
+}
+
+.section > h2 {
+  margin-bottom: 20px;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.2;
+}
+
+/* 7. MUSIC SECTION */
+
+#music {
+  position: relative;
+}
+
+.music-panel {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 34px;
+  padding: 30px;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 49, 62, 0.96),
+    rgba(6, 26, 36, 0.96)
+  );
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.music-art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: var(--color-surface);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+.music-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.music-info h3 {
+  margin-bottom: 8px;
+  color: var(--color-white);
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.music-info > p {
+  margin-bottom: 20px;
+  color: var(--color-muted);
+}
+
+.music-info .button {
+  margin: 5px 6px 5px 0;
+}
+
+.music-info iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  border-radius: 12px;
+}
+
+.music-info iframe + iframe {
+  margin-top: 18px;
+}
+
+.music-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Embedded player sizing */
+
+.spotify-player {
+  width: 100%;
+  min-height: 152px;
+}
+
+.apple-music-player {
+  width: 100%;
+  min-height: 175px;
+}
+
+/* 8. HEISEVENTS / CONCERT SECTION */
+
+.events-section {
+  position: relative;
+  width: 100%;
+  padding: 90px 24px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 18, 27, 0.1),
+      rgba(3, 18, 27, 0.85)
+    ),
+    var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.events-section > * {
+  width: min(var(--content-width), 100%);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.events-section .section-heading {
+  margin-bottom: 38px;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 30px;
+  background: rgba(5, 22, 31, 0.88);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(57, 224, 236, 0.55);
+}
+
+.event-card.featured {
+  background: linear-gradient(
+    145deg,
+    rgba(10, 63, 78, 0.96),
+    rgba(5, 26, 36, 0.98)
+  );
+  border-color: rgba(57, 224, 236, 0.4);
+}
+
+.event-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin-bottom: 20px;
+  color: var(--color-accent);
+  background: rgba(57, 224, 236, 0.1);
+  border: 1px solid rgba(57, 224, 236, 0.25);
+  border-radius: 16px;
+  font-size: 1.65rem;
+}
+
+.event-card h3 {
+  margin-bottom: 12px;
+  color: var(--color-white);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.event-card p {
+  margin-bottom: 18px;
+  color: var(--color-muted);
+}
+
+.event-card .button {
+  width: 100%;
+  margin-top: auto;
+}
+
+.event-date {
+  margin-bottom: 8px;
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* 9. CONTRIBUTION CAMPAIGN PROGRESS */
+
+.progress-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 22px 0 10px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.progress-label span:last-child {
+  color: var(--color-accent);
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary-dark),
+    var(--color-accent)
+  );
+  border-radius: inherit;
+  transition: width 0.5s ease;
+}
+
+/* 10. CONTRIBUTION FORM LAYOUT */
+
+.contribution-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  align-items: start;
+  gap: 25px;
+}
+
+.contribution-form,
+.payment-panel {
+  min-width: 0;
+  padding: 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.contribution-form h3,
+.payment-panel h3 {
+  margin-bottom: 10px;
+  color: var(--color-white);
+  font-size: 1.45rem;
+  line-height: 1.3;
+}
+
+.contribution-form > p,
+.payment-panel > p {
+  margin-bottom: 20px;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.contribution-form label {
+  display: block;
+  margin: 18px 0 7px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.contribution-form input,
+.contribution-form select,
+.contribution-form textarea,
+.payment-panel input,
+.payment-panel select {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  padding: 12px 14px;
+  color: var(--color-white);
+  background: #071b25;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-small);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.contribution-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.contribution-form input::placeholder,
+.contribution-form textarea::placeholder {
+  color: #819ba6;
+}
+
+.contribution-form input:focus,
+.contribution-form select:focus,
+.contribution-form textarea:focus,
+.payment-panel input:focus,
+.payment-panel select:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(57, 224, 236, 0.1);
+}
+
+.contribution-form select option,
+.payment-panel select option {
+  color: var(--color-white);
+  background: var(--color-bg);
+}
+
+.contribution-form button[type="submit"] {
+  width: 100%;
+  margin-top: 22px;
+}
+
+/* 11. CONTRIBUTION AMOUNT PRESETS */
+
+.amount-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+
+.amount-preset {
+  min-height: 46px;
+  padding: 10px;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font-weight: 800;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.amount-preset:hover,
+.amount-preset.active,
+.amount-preset[aria-pressed="true"] {
+  color: #04171f;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* 12. MANUAL PAYMENT DETAILS */
+
+.manual-payment {
+  margin-top: 18px;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.manual-payment h4 {
+  margin-bottom: 12px;
+  color: var(--color-accent);
+  font-size: 1rem;
+}
+
+.manual-payment p {
+  margin-bottom: 10px;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.manual-payment strong {
+  color: var(--color-white);
+}
+
+.manual-payment a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.payment-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 20px;
+}
+
+.payment-methods span {
+  padding: 6px 10px;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.small-note {
+  margin-top: 14px;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.small-note strong {
+  color: var(--color-text);
+}
+
+/* 13. CONTACT BAND */
+
+.contact-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-top: 35px;
+  padding: 30px;
+  background: linear-gradient(
+    110deg,
+    rgba(8, 126, 153, 0.2),
+    rgba(57, 224, 236, 0.06)
+  );
+  border: 1px solid rgba(57, 224, 236, 0.24);
+  border-radius: var(--radius);
+}
+
+.contact-band h3 {
+  margin-bottom: 6px;
+  color: var(--color-white);
+  font-size: 1.35rem;
+}
+
+.contact-band p {
+  color: var(--color-muted);
+}
+
+.contact-band a:not(.button) {
+  color: var(--color-accent);
+  overflow-wrap: anywhere;
+}
+
+.contact-band .button {
+  flex-shrink: 0;
+}
+
+/* 14. FOOTER */
+
+footer {
+  padding: 34px 24px;
+  color: var(--color-muted);
+  background: #031017;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+footer p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: var(--color-accent);
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+footer .brand {
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* 15. OPTIONAL STATUS AND MESSAGE STYLES */
+
+.status-message {
+  margin-top: 15px;
+  padding: 12px 14px;
+  color: var(--color-text);
+  background: rgba(57, 224, 236, 0.08);
+  border: 1px solid rgba(57, 224, 236, 0.25);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.status-message.success {
+  color: var(--color-success);
+}
+
+.status-message.error {
+  color: #ffaaaa;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 16. TABLET RESPONSIVENESS */
+
+@media (max-width: 850px) {
+  .site-header {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  #mainNav {
+    gap: 16px;
+  }
+
+  #mainNav a {
+    font-size: 0.85rem;
+  }
+
+  .hero {
+    min-height: 590px;
+    background-position: center center;
+  }
+
+  .music-panel {
+    grid-template-columns: minmax(200px, 0.75fr) minmax(0, 1fr);
+    gap: 24px;
+    padding: 22px;
+  }
+
+  .contribution-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .event-card {
+    padding: 24px;
+  }
+}
+
+/* 17. MOBILE NAVIGATION AND LAYOUT */
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+
+  .site-header {
+    min-height: 68px;
+    padding: 12px 18px;
+  }
+
+  .brand {
+    font-size: 1.25rem;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  #mainNav {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 18px 18px;
+    background: rgba(4, 19, 27, 0.98);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.28);
+  }
+
+  #mainNav.open {
+    display: flex;
+  }
+
+  #mainNav a {
+    padding: 13px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 0.95rem;
+  }
+
+  #mainNav a[href*="ticketblaze"] {
+    margin-top: 12px;
+    text-align: center;
+    border-bottom: 0;
+  }
+
+  .hero {
+    min-height: 600px;
+    min-height: calc(100svh - 68px);
+    padding: 80px 20px;
+    background-position: center center;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.2rem, 16vw, 5.8rem);
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: min(100%, 340px);
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .section {
+    padding: 65px 18px;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .music-panel {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 18px;
+  }
+
+  .music-art {
+    width: min(100%, 360px);
+    margin: 0 auto;
+  }
+
+  .music-info h3 {
+    font-size: 1.8rem;
+  }
+
+  .events-section {
+    padding: 65px 18px;
+  }
+
+  .event-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .event-card {
+    padding: 23px;
+  }
+
+  .contribution-form,
+  .payment-panel {
+    padding: 21px;
+  }
+
+  .amount-row {
+    gap: 7px;
+  }
+
+  .amount-preset {
+    padding: 8px 5px;
+    font-size: 0.9rem;
+  }
+
+  .contact-band {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 23px;
+  }
+
+  .contact-band .button {
+    width: 100%;
+  }
+}
+
+/* 18. SMALL MOBILE SCREENS */
+
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .hero {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.9rem;
+  }
+
+  .contribution-form,
+  .payment-panel {
+    padding: 16px;
+  }
+
+  .amount-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 19. REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
