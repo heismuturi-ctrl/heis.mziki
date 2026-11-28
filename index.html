@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ProjectHeis — listen to MZIKI, book concert tickets and support heisEvents.">
+  <title>ProjectHeis | MZIKI Music & heisEvents</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#home">PROJECT<span>HEIS</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <nav id="mainNav">
+      <a href="#music">MZIKI Music</a>
+      <a href="#events">heisEvents</a>
+      <a href="#contribute">Contribute</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main id="home">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <p class="eyebrow">MUSIC • COMMUNITY • LIVE PERFORMANCE</p>
+      <h1>Feel the sound.<br><span>Build the moment.</span></h1>
+
+      <p>
+        Welcome to ProjectHeis, the home of MZIKI music,
+        live events and community support.
+      </p>
+
+      <div class="hero-actions">
+        <a class="button primary" href="#music">Listen to MZIKI</a>
+        <a class="button secondary" href="#events">Explore heisEvents</a>
+      </div>
+
+      <div class="date-chip">
+        NEXT CONCERT · 27 FEBRUARY 2027
+      </div>
+    </section>
+
+    <!-- MZIKI MUSIC SECTION -->
+    <section class="section" id="music">
+      <div class="section-heading">
+        <p class="eyebrow">STREAM THE ALBUM</p>
+        <h2>MZIKI by Heis Muturi</h2>
+        <p>
+          Listen to the MZIKI album on your favourite music platform.
+          Stream the album below or open it in your music app.
+        </p>
+      </div>
+
+      <div class="music-panel">
+        <div class="music-art" aria-hidden="true">♫</div>
+
+        <div class="music-info">
+          <h3>MZIKI — Official Album</h3>
+          <p>Choose your preferred streaming platform.</p>
+
+          <!-- SPOTIFY EMBEDDED ALBUM PLAYER -->
+          <h3>Listen on Spotify</h3>
+
+          <iframe
+            title="MZIKI album on Spotify"
+            src="https://open.spotify.com/embed/album/6h4hoKcZPJRUAJ2jpAOIVa?utm_source=generator"
+            width="100%"
+            height="352"
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            style="border-radius:12px; border:0;">
+          </iframe>
+
+          <p>
+            <a
+              class="button primary full"
+              href="https://open.spotify.com/album/6h4hoKcZPJRUAJ2jpAOIVa?si=uGX8PJO9SYOy44c3IG2L6g"
+              target="_blank"
+              rel="noopener noreferrer">
+              Open MZIKI on Spotify ↗
+            </a>
+          </p>
+
+          <!-- APPLE MUSIC EMBEDDED ALBUM PLAYER -->
+          <h3>Listen on Apple Music</h3>
+
+          <iframe
+            title="MZIKI album on Apple Music"
+            src="https://embed.music.apple.com/us/album/mziki/6838613625"
+            width="100%"
+            height="450"
+            frameborder="0"
+            allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+            loading="lazy"
+            style="border:0; border-radius:12px; max-width:660px; overflow:hidden;">
+          </iframe>
+
+          <p>
+            <a
+              class="button secondary full"
+              href="https://music.apple.com/us/album/mziki/6838613625"
+              target="_blank"
+              rel="noopener noreferrer">
+              Open MZIKI on Apple Music ↗
+            </a>
+          </p>
+
+          <p class="small-note">
+            Playback availability and account requirements depend on
+            each streaming service.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HEISEVENTS SECTION -->
+    <section class="section events-section" id="events">
+      <div class="section-heading">
+        <p class="eyebrow">SAVE THE DATE</p>
+        <h2>heisEvents</h2>
+        <p>
+          Join us for the concert on 27 February 2027.
+          Book your ticket or help support the performance.
+        </p>
+      </div>
+
+      <div class="event-grid">
+
+        <!-- CONCERT TICKETS -->
+        <article class="event-card">
+          <div class="event-icon" aria-hidden="true">🎟️</div>
+          <p class="eyebrow">CONCERT ACCESS</p>
+          <h3>Book Your Ticket</h3>
+
+          <p>
+            Visit the official Heis Muturi ticket page for concert
+            details, available tickets and booking information.
+          </p>
+
+          <a
+            class="button primary full"
+            href="https://ticketblaze.co.ke/events/heismuturi"
+            target="_blank"
+            rel="noopener noreferrer">
+            Get Tickets on TicketBlaze ↗
+          </a>
+        </article>
+
+        <!-- CONTRIBUTION CAMPAIGN -->
+        <article class="event-card featured">
+          <div class="event-icon" aria-hidden="true">♡</div>
+          <p class="eyebrow">COMMUNITY CAMPAIGN</p>
+          <h3>Contribute KES 10</h3>
+
+          <p>
+            Local and international supporters are invited to help
+            us prepare for the 27 February 2027 performance.
+          </p>
+
+          <div class="progress-label">
+            <span>Campaign target</span>
+            <strong>KES 20,000</strong>
+          </div>
+
+          <div class="progress-track">
+            <div
+              class="progress-bar"
+              id="progressBar"
+              style="width:0%">
+            </div>
+          </div>
+
+          <p class="small-note" id="progressText">
+            Campaign target: KES 20,000.
+            Live verified contributions are not connected yet.
+          </p>
+
+          <a class="button primary full" href="#contribute">
+            Support the Campaign
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CONTRIBUTION AND PAYMENT SECTION -->
+    <section class="section" id="contribute">
+      <div class="section-heading">
+        <p class="eyebrow">SUPPORT THE PERFORMANCE</p>
+        <h2>Make a Contribution</h2>
+        <p>
+          Choose your amount and payment method to view the next steps.
+          This starter website does not initiate or verify payments.
+        </p>
+      </div>
+
+      <div class="contribution-layout">
+
+        <form class="contribution-form" id="contributionForm">
+
+          <label for="amount">Contribution amount (KES)</label>
+
+          <div class="amount-row">
+            <button type="button" class="amount-preset"
+              data-amount="10">KES 10</button>
+
+            <button type="button" class="amount-preset"
+              data-amount="100">KES 100</button>
+
+            <button type="button" class="amount-preset"
+              data-amount="500">KES 500</button>
+          </div>
+
+          <input
+            id="amount"
+            name="amount"
+            type="number"
+            min="10"
+            step="1"
+            value="10"
+            required>
+
+          <label for="method">Payment method</label>
+
+          <select id="method" name="method" required>
+            <option value="M-Pesa">M-Pesa</option>
+            <option value="Airtel Money">Airtel Money</option>
+            <option value="Visa / Mastercard / American Express">
+              Visa / Mastercard / American Express
+            </option>
+            <option value="PayPal">PayPal</option>
+            <option value="WorldRemit">WorldRemit</option>
+          </select>
+
+          <label for="phone">
+            Phone number (for mobile money)
+          </label>
+
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            placeholder="e.g. 07XX XXX XXX">
+
+          <button class="button primary full" type="submit">
+            Show Payment Instructions
+          </button>
+
+          <p class="small-note">
+            Never enter your mobile-money PIN, card number, CVV
+            or banking password on this page.
+          </p>
+
+        </form>
+
+        <aside class="payment-panel" id="paymentResult" aria-live="polite">
+          <div class="event-icon" aria-hidden="true">🔒</div>
+          <h3>Secure Payments</h3>
+          <p>
+            Select a payment method to view guidance.
+            Secure payment processing must be connected separately.
+          </p>
+        </aside>
+
+      </div>
+
+      <!-- MANUAL PAYMENT DETAILS -->
+      <div class="manual-payment">
+        <h3>Manual Contribution Options</h3>
+
+        <p>
+          Confirm the recipient and account details before sending money.
+        </p>
+
+        <p>
+          <strong>M-Pesa PayBill:</strong> 400200
+          <br>
+          <strong>Account Number:</strong> 01103247541001
+          <br>
+          <strong>Account Name:</strong> Joseph Muturi
+        </p>
+
+        <p>
+          <strong>Pochi La Biashara:</strong> 0714387083
+          <br>
+          <strong>Account Name:</strong> Kellen Muturi
+        </p>
+
+        <p class="small-note">
+          Verify the displayed recipient name in your payment app
+          before confirming a transaction.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-band">
+      <div>
+        <p class="eyebrow">QUESTIONS OR FEEDBACK</p>
+        <h2>Contact ProjectHeis</h2>
+      </div>
+
+      <div>
+        <a href="mailto:heismuturimanagement@gmail.com">
+          heismuturimanagement@gmail.com
+        </a>
+
+        <a href="tel:+254714387083">
+          0714 387 083
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <a class="brand" href="#home">PROJECT<span>HEIS</span></a>
+
+    <p>
+      © <span id="year"></span> ProjectHeis.
+      All rights reserved.
+    </p>
+
+    <p class="small-note">
+      Concert tickets are booked through TicketBlaze.
+      Contributions are not verified by this website.
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
+
